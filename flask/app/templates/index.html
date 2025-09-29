@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🤖 Système Q&amp;R QHSE Intelligent</h1>
+            <h1>Système Q&amp;R QHSE Intelligent</h1>
             <p>Retrieval-Augmented Generation System</p>
         </div>
         
@@ -114,9 +114,16 @@
             
             // Main answer
             if (data.answer) {
+                 const formattedAnswer = data.answer
+                    .replace(/^### (.*)$/gm, '<h3>$1</h3>')        // headings
+                    .replace(/^-\s+(.*)$/gm, '<li>$1</li>')        // bullet points
+                    .replace(/(\n){2,}/g, '<br><br>');            // line breaks
+
                 html += `
                     <div class="result-item">
-                        <div class="result-answer">${data.answer}</div>
+                        <div class="result-answer">
+                            <ul>${formattedAnswer}</ul>
+                        </div>
                         <div class="result-meta">
                             <div class="meta-item">
                                 <span class="meta-label">Généré : </span> ${new Date().toLocaleString()}

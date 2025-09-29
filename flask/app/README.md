@@ -1,6 +1,6 @@
 # Flask RAG Web Application
 
-This is a Flask-based Retrieval-Augmented Generation (RAG) web application that uses AI models for question answering.
+This is a Flask-based Retrieval-Augmented Generation (RAG) web application that uses Google's Generative AI for question answering.
 
 ## Environment Setup
 
@@ -19,7 +19,7 @@ cp .env.example .env
 Edit the `.env` file and update the following variables:
 
 #### Required Variables:
-- `TOGETHER_API_KEY`: Your Together AI API key for accessing the Mixtral model
+- `GOOGLE_API_KEY`: Your Google API key for accessing the Gemini model (get it from https://makersuite.google.com/app/apikey)
 - `SECRET_KEY`: A secure secret key for Flask sessions (generate a random string for production)
 
 #### Optional Variables (with defaults):
@@ -52,12 +52,12 @@ The application will start on `http://localhost:5000` (or the port specified in 
 | `FLASK_DEBUG` | Enable Flask debug mode | `True` | No |
 | `PORT` | Application port | `5000` | No |
 | `SECRET_KEY` | Flask secret key | `dev-secret-key` | Yes (for production) |
-| `TOGETHER_MODEL_NAME` | AI model name | `mistralai/Mixtral-8x7B-Instruct-v0.1` | No |
-| `TOGETHER_API_KEY` | Together AI API key | - | Yes |
+| `GOOGLE_API_KEY` | Google Generative AI API key | - | Yes |
+| `GEMINI_MODEL` | Name of the Gemini model to use (e.g., `gemini-1.0-pro`) | `gemini-1.0-pro` | no |
 | `FAISS_INDEX_PATH` | Path to FAISS index file | `data/faiss_index.index` | No |
 | `IDS_PATH` | Path to IDs pickle file | `data/faiss_ids.pkl` | No |
 | `CHUNKS_DB_PATH` | Path to chunks database | `data/chunks.db` | No |
-| `TOP_K` | Number of top results to retrieve | `10` | No |
+| `TOP_K` | Number of top results to retrieve | `5` | No |
 | `CORS_ORIGINS` | CORS allowed origins | `*` | No |
 | `LOG_LEVEL` | Logging level | `INFO` | No |
 | `MAX_CONTENT_LENGTH` | Max upload file size in bytes | `16777216` (16MB) | No |

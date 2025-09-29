@@ -27,7 +27,7 @@ class Retriever:
     def encode_query(self, question: str):
         return self.embedder.encode([question]).astype("float32")
 
-    def retrieve_ids(self, query_embedding: np.ndarray, top_k: int = 2):
+    def retrieve_ids(self, query_embedding: np.ndarray, top_k: int = 5):
         distances, faiss_indices = self.index.search(query_embedding, top_k)
         chunk_ids = [self.ids[i] for i in faiss_indices[0]]
         chunk_distances = distances[0].tolist()  # Convert to list for JSON serialization
@@ -68,7 +68,7 @@ class Retriever:
     def build_context(self, chunks):
         return "\n".join(f"{c['source']}, {c['titre']}, section : {c['section']}, contenu : {c['contenu']}" for c in chunks)
 
-    def retrieve_context(self, question: str, top_k: int = 2):
+    def retrieve_context(self, question: str, top_k: int = 5):
         query_embedding = self.encode_query(question)
         chunk_ids, distances = self.retrieve_ids(query_embedding, top_k)
         chunks = self.fetch_chunks_by_ids(chunk_ids, distances)

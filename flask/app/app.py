@@ -27,12 +27,12 @@ logger = logging.getLogger(__name__)
 
  # Initialize the Generator
 generator = Generator(
-    together_model_name=os.getenv('TOGETHER_MODEL_NAME', "mistralai/Mixtral-8x7B-Instruct-v0.1"),
-    together_api_key=os.getenv('TOGETHER_API_KEY', "*************************"),
+    google_api_key=os.getenv('GOOGLE_API_KEY'),
+    model_name=os.getenv('GEMINI_MODEL', 'gemini-pro-latest'),
     faiss_index_path=os.getenv('FAISS_INDEX_PATH', "data/faiss_index.index"),
     ids_path=os.getenv('IDS_PATH', "data/faiss_ids.pkl"),
     chunks_db_path=os.getenv('CHUNKS_DB_PATH', "data/chunks.db"),
-    top_k=int(os.getenv('TOP_K', 10))
+    top_k=int(os.getenv('TOP_K', 5))
 )
    
 
